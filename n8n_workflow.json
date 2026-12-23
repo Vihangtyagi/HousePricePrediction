@@ -1,0 +1,177 @@
+{
+  "name": "House Price - Save Prediction",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "house-price",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "6f0b7a52-0c0e-4e6e-9d7a-1b1f5f2c1a01",
+      "name": "Webhook",
+      "webhookId": "2c1d7f0e-5a43-4c0b-8b57-3f7f0b6e9a11"
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "predictions",
+        "columns": {
+          "column": [
+            {
+              "name": "area",
+              "type": "number"
+            },
+            {
+              "name": "bedrooms",
+              "type": "number"
+            },
+            {
+              "name": "bath",
+              "type": "number"
+            },
+            {
+              "name": "balcony",
+              "type": "number"
+            },
+            {
+              "name": "price",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "6f0b7a52-0c0e-4e6e-9d7a-1b1f5f2c1a02",
+      "name": "Make table if missing"
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "predictions"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "area": "={{ $('Webhook').item.json.body.area }}",
+            "bedrooms": "={{ $('Webhook').item.json.body.bedrooms }}",
+            "bath": "={{ $('Webhook').item.json.body.bath }}",
+            "balcony": "={{ $('Webhook').item.json.body.balcony }}",
+            "price": "={{ $('Webhook').item.json.body.price }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "area",
+              "displayName": "area",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "bedrooms",
+              "displayName": "bedrooms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "bath",
+              "displayName": "bath",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "balcony",
+              "displayName": "balcony",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "price",
+              "displayName": "price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "6f0b7a52-0c0e-4e6e-9d7a-1b1f5f2c1a03",
+      "name": "Save prediction"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Make table if missing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make table if missing": {
+      "main": [
+        [
+          {
+            "node": "Save prediction",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
