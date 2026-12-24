@@ -66,4 +66,4 @@ Uploaded to Kaggle by AmitabhaChakraborty. License: CC0 (Public Domain).
 
 ## Note
 
-This is a student learning project made with help from AI. Do not use it for real buying decisions.
+This is a student project .Do not use it for real buying decisions.
